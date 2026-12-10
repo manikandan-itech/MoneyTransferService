@@ -5,6 +5,7 @@ import com.moneytransferservice.entity.User;
 import com.moneytransferservice.model.AccountCurrency;
 import com.moneytransferservice.repository.AccountRepository;
 import com.moneytransferservice.repository.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -31,6 +32,13 @@ public class PaymentIntegrationTest {
 
     @Autowired
     private AccountRepository accountRepository;
+
+    @BeforeEach
+    void setUp(){
+        accountRepository.deleteAll();
+        userRepository.deleteAll();
+
+    }
 
     @Test
     void shouldTransferMoneySuccessfully() throws Exception {
@@ -64,7 +72,6 @@ public class PaymentIntegrationTest {
     void shouldReturnHistoryOfTransactionsForUserSuccessfully() throws Exception {
 
         User user1 = getUser("Mani");
-        userRepository.save(user1);
 
         mockMvc.perform(get("/transfer/{userId}/history", user1.getUserId()))
 
@@ -80,6 +87,7 @@ public class PaymentIntegrationTest {
     private Account getAccount(String accountNumber, double balance, AccountCurrency currency, User user) {
         return Account.builder()
                 .accountNumber(accountNumber)
+                .accountName("Salary")
                 .balance(balance)
                 .isActive(Boolean.TRUE)
                 .user(user)

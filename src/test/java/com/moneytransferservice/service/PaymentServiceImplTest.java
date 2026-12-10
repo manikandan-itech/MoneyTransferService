@@ -6,6 +6,7 @@ import com.moneytransferservice.exception.PaymentValidationException;
 import com.moneytransferservice.model.AccountCurrency;
 import com.moneytransferservice.model.PaymentDTO;
 import com.moneytransferservice.model.PaymentResponseDTO;
+import com.moneytransferservice.model.PaymentStatus;
 import com.moneytransferservice.repository.AccountRepository;
 import com.moneytransferservice.repository.PaymentRepository;
 import com.moneytransferservice.service.impl.PaymentServiceImpl;
@@ -16,8 +17,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -41,6 +45,7 @@ public class PaymentServiceImplTest {
 
     @BeforeEach
     void setUp(){
+        paymentRepository.deleteAll();
         accountRepository.deleteAll();
     }
 
@@ -71,6 +76,42 @@ public class PaymentServiceImplTest {
 
         assertEquals(900D, fromAccount.getBalance());
         assertEquals(600D, toAccount.getBalance());
+
+    }
+
+    @Test
+    void shouldReturnTransactionHistory() {
+        Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
+        Account toAccount = getAccount(ACC_002, 500D, AccountCurrency.USD);
+
+        Payment payment = Payment.builder()
+                .transactionId(10L)
+                .amount(100)
+                .exchangeRate(new BigDecimal("1.16").doubleValue())
+                .status(PaymentStatus.SUCCESS)
+                .fromAccount(fromAccount)
+                .toAccount(toAccount)
+                .createdAt(LocalDateTime.now())
+                .build();
+
+
+        UUID userId= UUID.randomUUID();
+
+        when(paymentRepository.findPaymentsByUserId(userId))
+                .thenReturn(List.of(payment));
+
+
+
+        List<PaymentResponseDTO> paymentHistory = paymentService.getUserTransactionHistory(userId);
+
+        assertNotNull(paymentHistory);
+
+        assertEquals(1, paymentHistory.size());
+
+        assertEquals(ACC_001, paymentHistory.get(0).fromAccount());
+        assertEquals(ACC_002, paymentHistory.get(0).toAccount());
+        assertEquals(100D, paymentHistory.get(0).amount());
+
 
     }
 

@@ -11,6 +11,7 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
+import java.util.concurrent.TimeoutException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -35,7 +36,7 @@ public class ExchangeRateProviderClientImplTest {
     }
 
     @Test
-    void shouldInvokeFallbackWhenApiFails() {
+    void shouldInvokeFallbackWhenApiIsDown() {
 
         ExchangeRateException exchangeRateException =
                 assertThrows(
@@ -46,6 +47,19 @@ public class ExchangeRateProviderClientImplTest {
                                 new RuntimeException("API Down")));
 
         assertEquals("External exchange rate service unavailable", exchangeRateException.getMessage());
+
+    }
+
+    @Test
+    void shouldInvokeFallbackWhenTimeoutHappens() {
+
+        assertThrows(
+                ExchangeRateException.class,
+                () -> exchangeRateProviderClient.fallbackExchangeRate(
+                                AccountCurrency.EUR,
+                                AccountCurrency.USD,
+                                new TimeoutException()));
+
 
     }
 }

@@ -25,7 +25,7 @@ public class UserIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {
-                         "userName" : "Mani"
+                         "userName" : "Manikandan"
                         }
                         """))
                 .andExpect(status().isCreated())
