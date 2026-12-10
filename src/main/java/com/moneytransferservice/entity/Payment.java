@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+import com.moneytransferservice.model.PaymentStatus;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.Column;
@@ -23,7 +25,8 @@ import lombok.Data;
 @Entity
 @Builder
 @AllArgsConstructor
-@Table(name = "users")
+@NoArgsConstructor
+@Table(name = "Payments")
 public class Payment {
 	
 	@Id
@@ -31,7 +34,7 @@ public class Payment {
 	private long transactionId;
 	
 	@Column(nullable = false)
-	private double aount;
+	private double amount;
 	
 	@ManyToOne
 	private Account fromAccount;

@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import lombok.Builder;
 
-@Builder
+@Builder(toBuilder = true)
 public record UserDTO(
 		String userName,
 		UUID userId

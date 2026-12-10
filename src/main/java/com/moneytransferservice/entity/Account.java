@@ -3,6 +3,9 @@ package com.moneytransferservice.entity;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.moneytransferservice.model.AccountCurrency;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -23,6 +26,7 @@ import lombok.Data;
 @Entity
 @Builder
 @AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "accounts")
 public class Account {
 	
@@ -52,12 +56,10 @@ public class Account {
 	
 	@UpdateTimestamp
 	private LocalDateTime updatedAt;
-	
+
+	@JsonIgnore
 	@ManyToOne
 	@JoinColumn(name = "user_id")
 	private User user;
-	
-	
-	
 
 }
