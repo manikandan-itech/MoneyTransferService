@@ -5,8 +5,6 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.moneytransferservice.model.AccountDTO;
-import com.moneytransferservice.model.CreateAccountRequest;
 import com.moneytransferservice.model.PaymentDTO;
 import com.moneytransferservice.model.PaymentResponseDTO;
 import com.moneytransferservice.service.PaymentService;

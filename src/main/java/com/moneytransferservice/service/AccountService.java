@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.UUID;
 
 import com.moneytransferservice.entity.Account;
-import com.moneytransferservice.model.CreateAccountRequest;
+import com.moneytransferservice.model.AccountRequestDTO;
 
 public interface AccountService {
 	
-	Account createAccount(CreateAccountRequest createAccountRequest);
+	Account createAccount(AccountRequestDTO accountRequestDTO);
 	Double getUserAccountBalance(String accountNumber);
 	List<Account> fetchAccountsByUserId(UUID userId);
 

@@ -19,7 +19,7 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     and p.status = 'SUCCESS'
     and p.createdAt between :start and :end                 
     """)
-    Double getTodayTotal(String accountNumber, LocalDateTime start, LocalDateTime end);
+    Double fetchTodayTotal(String accountNumber, LocalDateTime start, LocalDateTime end);
 
     @Query("""
     select p

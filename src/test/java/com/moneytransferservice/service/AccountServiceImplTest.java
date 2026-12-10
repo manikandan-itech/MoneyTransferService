@@ -3,7 +3,7 @@ package com.moneytransferservice.service;
 import com.moneytransferservice.entity.Account;
 import com.moneytransferservice.entity.User;
 import com.moneytransferservice.model.AccountCurrency;
-import com.moneytransferservice.model.CreateAccountRequest;
+import com.moneytransferservice.model.AccountRequestDTO;
 import com.moneytransferservice.repository.AccountRepository;
 import com.moneytransferservice.service.impl.AccountServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -45,7 +45,7 @@ public class AccountServiceImplTest {
                 .userName("manikandan")
                 .build();
 
-        CreateAccountRequest request = CreateAccountRequest.builder()
+        AccountRequestDTO request = AccountRequestDTO.builder()
                 .userId(userId)
                 .accountName("Salary")
                 .accountCurrency(AccountCurrency.EUR)

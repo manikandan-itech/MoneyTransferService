@@ -55,7 +55,7 @@ public class PaymentServiceImplTest {
         when(accountRepository.findByAccountNumber(ACC_002))
                 .thenReturn(Optional.of(toAccount));
 
-        when(paymentRepository.getTodayTotal(anyString(),
+        when(paymentRepository.fetchTodayTotal(anyString(),
                 any(LocalDateTime.class),
                 any(LocalDateTime.class)))
                 .thenReturn(0D);
@@ -86,7 +86,7 @@ public class PaymentServiceImplTest {
         when(accountRepository.findByAccountNumber(ACC_002))
                 .thenReturn(Optional.of(toAccount));
 
-        when(paymentRepository.getTodayTotal(anyString(),
+        when(paymentRepository.fetchTodayTotal(anyString(),
                 any(LocalDateTime.class),
                 any(LocalDateTime.class)))
                 .thenReturn(2400D);
@@ -113,7 +113,7 @@ public class PaymentServiceImplTest {
         when(accountRepository.findByAccountNumber(ACC_001))
                 .thenReturn(Optional.of(toAccount));
 
-        when(paymentRepository.getTodayTotal(anyString(),
+        when(paymentRepository.fetchTodayTotal(anyString(),
                 any(LocalDateTime.class),
                 any(LocalDateTime.class)))
                 .thenReturn(200D);
@@ -139,7 +139,7 @@ public class PaymentServiceImplTest {
         when(accountRepository.findByAccountNumber(ACC_001))
                 .thenReturn(Optional.of(toAccount));
 
-        when(paymentRepository.getTodayTotal(anyString(),
+        when(paymentRepository.fetchTodayTotal(anyString(),
                 any(LocalDateTime.class),
                 any(LocalDateTime.class)))
                 .thenReturn(200D);

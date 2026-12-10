@@ -1,6 +1,5 @@
 package com.moneytransferservice.controller;
 
-import com.moneytransferservice.clientrest.ExchangeRateProviderClientConfig;
 import java.util.List;
 import java.util.UUID;
 
@@ -10,13 +9,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.moneytransferservice.entity.Account;
 import com.moneytransferservice.model.AccountDTO;
-import com.moneytransferservice.model.CreateAccountRequest;
+import com.moneytransferservice.model.AccountRequestDTO;
 import com.moneytransferservice.service.AccountService;
 
 import lombok.AllArgsConstructor;
@@ -30,14 +28,14 @@ public class AccountController {
 	
 	@PostMapping("/create")
 	@ResponseStatus(HttpStatus.CREATED)
-	public AccountDTO createAccount(@RequestBody CreateAccountRequest createAccountRequest) {
-		return getAccountDetails(accountService.createAccount(createAccountRequest));
+	public AccountDTO createAccount(@RequestBody AccountRequestDTO accountRequestDTO) {
+		return getAccountDetails(accountService.createAccount(accountRequestDTO));
 	}
 	
 	@GetMapping("/balance")
-	public Double getUserAccountBalance(@RequestBody CreateAccountRequest createAccountRequest) {
+	public Double getUserAccountBalance(@RequestBody AccountRequestDTO accountRequestDTO) {
 		
-		return accountService.getUserAccountBalance(createAccountRequest.accountNumber());
+		return accountService.getUserAccountBalance(accountRequestDTO.accountNumber());
 	}
 	
 	@GetMapping("/{userID}/accounts")
@@ -62,8 +60,12 @@ public class AccountController {
 
 	private AccountDTO getAccountDetails(Account account) {
 		return AccountDTO.builder()
+				.id(account.getAccountId())
+				.userId(account.getUser().getUserId())
+				.createdAt(account.getCreatedAt())
 				.accountName(account.getAccountName())
 				.accountNumber(account.getAccountNumber())
+				.accountCurrency(account.getAccountCurrency())
 				.balance(account.getBalance())
 				.build();
 	}

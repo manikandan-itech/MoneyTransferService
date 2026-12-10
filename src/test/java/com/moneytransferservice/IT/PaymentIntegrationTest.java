@@ -12,6 +12,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -54,6 +55,20 @@ public class PaymentIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(request))
                 .andExpect(status().isCreated());
+
+
+    }
+
+
+    @Test
+    void shouldReturnHistoryOfTransactionsForUserSuccessfully() throws Exception {
+
+        User user1 = getUser("Mani");
+        userRepository.save(user1);
+
+        mockMvc.perform(get("/transfer/{userId}/history", user1.getUserId()))
+
+                .andExpect(status().isOk());
 
 
     }

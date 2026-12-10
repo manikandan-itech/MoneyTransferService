@@ -2,7 +2,7 @@
 
 A Spring Boot service for transferring money between accounts. It manages users and accounts, records payments, and converts currencies using live exchange rates from External Provider
 
-## Tech stack
+## Technical Details
 
 - Java 17
 - Spring Boot 4.2 (Web MVC, Data JPA, Validation, Actuator)
@@ -16,8 +16,7 @@ A Spring Boot service for transferring money between accounts. It manages users 
 
 - JDK 17
 - Maven (or the included `./mvnw` wrapper)
-- Docker (optional, for running the container)
-- Lombok support in your IDE (annotation processing enabled)
+
 
 ## Run locally
 
@@ -35,15 +34,8 @@ The application starts on <http://localhost:8080>.
 ./mvnw clean test
 ```
 
-Integration tests live in `com.moneytransferservice.IT` and use an in-memory H2 database.
+OutofScope:
 
-## Configuration
-
-Main settings in `src/main/resources/application.properties` (or `application.yml`):
-
-```properties
-spring.jpa.hibernate.ddl-auto=none
-spring.sql.init.mode=always
-```
-
+- No Authentication or authorization
+- 
 

@@ -5,7 +5,7 @@ import lombok.Builder;
 import java.util.UUID;
 
 @Builder
-public record CreateAccountRequest(
+public record AccountRequestDTO(
 		UUID userId,
 		String accountName,
 		String accountNumber,

@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 
 import com.moneytransferservice.entity.Account;
 import com.moneytransferservice.entity.User;
-import com.moneytransferservice.model.CreateAccountRequest;
+import com.moneytransferservice.model.AccountRequestDTO;
 import com.moneytransferservice.service.AccountService;
 
 import jakarta.transaction.Transactional;
@@ -24,20 +24,20 @@ public class AccountServiceImpl implements AccountService{
 
 	@Override
 	@Transactional
-	public Account createAccount(CreateAccountRequest createAccountRequest) {
+	public Account createAccount(AccountRequestDTO accountRequestDTO) {
 		
-		if(Boolean.TRUE.equals(accountRepository.existsByAccountNumber(createAccountRequest.accountNumber()))) {
-			throw new AccountAlreadyExistsException(String.format("Account Number %s already exists", createAccountRequest.accountNumber()));
+		if(Boolean.TRUE.equals(accountRepository.existsByAccountNumber(accountRequestDTO.accountNumber()))) {
+			throw new AccountAlreadyExistsException(String.format("Account Number %s already exists", accountRequestDTO.accountNumber()));
 		}
 		
 		Account account = Account.builder()
-				            .user(User.builder().userId(createAccountRequest.userId()).build())
-				            .accountName(createAccountRequest.accountName())
-				            .accountNumber(createAccountRequest.accountNumber())
-				            .balance(createAccountRequest.balance())
+				            .user(User.builder().userId(accountRequestDTO.userId()).build())
+				            .accountName(accountRequestDTO.accountName())
+				            .accountNumber(accountRequestDTO.accountNumber())
+				            .balance(accountRequestDTO.balance())
 				            .createdAt(LocalDateTime.now())
 				            .updatedAt(LocalDateTime.now())
-				            .accountCurrency(createAccountRequest.accountCurrency())
+				            .accountCurrency(accountRequestDTO.accountCurrency())
 				            .isActive(true)
 				            .build();
 		

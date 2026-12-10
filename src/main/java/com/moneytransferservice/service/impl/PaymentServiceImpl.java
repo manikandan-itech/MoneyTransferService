@@ -4,7 +4,6 @@ import com.moneytransferservice.client.ExchangeRateProvideClient;
 import com.moneytransferservice.entity.Account;
 import com.moneytransferservice.entity.Payment;
 import com.moneytransferservice.entity.User;
-import com.moneytransferservice.exception.AccountNotActiveException;
 import com.moneytransferservice.exception.AccountNotFoundException;
 import com.moneytransferservice.exception.AccountNotHaveBalanceException;
 import com.moneytransferservice.exception.PaymentValidationException;
@@ -73,6 +72,7 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
+    @Transactional
     public List<PaymentResponseDTO> getUserTransactionHistory(UUID userID) {
         return paymentRepository.findPaymentsByUserId(userID)
                 .stream()
@@ -155,6 +155,7 @@ public class PaymentServiceImpl implements PaymentService {
         }
 
         if(!errors.isEmpty()){
+            saveToPaymentHistory(fromAccount, toAccount, amount, fromAccount.getUser(), PaymentStatus.FAILED, String.format("Payment validation failed : %s", errors));
             throw new PaymentValidationException(errors);
         }
 
@@ -165,7 +166,7 @@ public class PaymentServiceImpl implements PaymentService {
 
         LocalDateTime endOfDay = startOfDay.plusDays(1);
 
-        return paymentRepository.getTodayTotal(accountNumber, startOfDay, endOfDay) + amount > 2500;
+        return paymentRepository.fetchTodayTotal(accountNumber, startOfDay, endOfDay) + amount > 2500;
 
     }
 
