@@ -1,5 +1,6 @@
 package com.moneytransferservice.IT;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,6 +21,7 @@ public class UserIntegrationTest {
     MockMvc mockMvc;
 
     @Test
+    @DisplayName("Should create user successfully")
     void shouldCreateUser() throws Exception {
         mockMvc.perform(post("/users/create")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -33,4 +35,5 @@ public class UserIntegrationTest {
 
 
     }
+
 }

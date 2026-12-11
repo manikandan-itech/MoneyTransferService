@@ -63,6 +63,16 @@ public class MoneyTransferServiceExceptionHandler {
                 .build();
     }
 
+    @ExceptionHandler(UserNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public @ResponseBody ErrorResponse handleUserNotFoundException(UserNotFoundException e) {
+        return ErrorResponse.builder()
+                .statusCode(HttpStatus.NOT_FOUND.value())
+                .message(e.getMessage())
+                .traceId(UUID.randomUUID().toString())
+                .build();
+    }
+
 
 
 }

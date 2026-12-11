@@ -6,7 +6,9 @@ import java.util.UUID;
 
 import com.moneytransferservice.exception.AccountAlreadyExistsException;
 import com.moneytransferservice.exception.AccountNotFoundException;
+import com.moneytransferservice.exception.UserNotFoundException;
 import com.moneytransferservice.repository.AccountRepository;
+import com.moneytransferservice.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import com.moneytransferservice.entity.Account;
@@ -22,12 +24,18 @@ import lombok.AllArgsConstructor;
 public class AccountServiceImpl implements AccountService{
 	private final AccountRepository accountRepository;
 
+	private final UserRepository userRepository;
+
 	@Override
 	@Transactional
 	public Account createAccount(AccountRequestDTO accountRequestDTO) {
 		
 		if(Boolean.TRUE.equals(accountRepository.existsByAccountNumber(accountRequestDTO.accountNumber()))) {
 			throw new AccountAlreadyExistsException(String.format("Account Number %s already exists", accountRequestDTO.accountNumber()));
+		}
+
+		if(userRepository.findById(accountRequestDTO.userId()).isEmpty()){
+			throw new UserNotFoundException("User not found");
 		}
 		
 		Account account = Account.builder()

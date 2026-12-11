@@ -18,7 +18,7 @@ public class UserServiceImpl implements UserService{
 	@Override
 	@Transactional
 	public User create(String name) {
-		if(userRepository.existsByUserNameIgnoreCase(name.trim())) {
+		if(userRepository.existsByUserNameIgnoreCase(name!=null?name.trim(): name)) {
 			throw new IllegalArgumentException("User already exists");
 		}
 		return userRepository.save(User.builder().userName(name).build());
