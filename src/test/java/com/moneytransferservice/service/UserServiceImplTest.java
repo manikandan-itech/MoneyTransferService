@@ -4,6 +4,7 @@ import com.moneytransferservice.entity.User;
 import com.moneytransferservice.repository.UserRepository;
 import com.moneytransferservice.service.impl.UserServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -33,6 +34,7 @@ public class UserServiceImplTest {
     }
 
     @Test
+    @DisplayName("Should create successfully")
     void shouldCreateUser() {
         User user = User.builder()
                 .userId(UUID.randomUUID())

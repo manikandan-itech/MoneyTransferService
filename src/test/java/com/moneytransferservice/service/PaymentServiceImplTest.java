@@ -11,6 +11,7 @@ import com.moneytransferservice.repository.AccountRepository;
 import com.moneytransferservice.repository.PaymentRepository;
 import com.moneytransferservice.service.impl.PaymentServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -50,6 +51,7 @@ public class PaymentServiceImplTest {
     }
 
     @Test
+    @DisplayName("transfer between accounts successfully")
     void shouldTransferMoney() {
         Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_002, 500D, AccountCurrency.EUR);
@@ -80,6 +82,7 @@ public class PaymentServiceImplTest {
     }
 
     @Test
+    @DisplayName("Should return transaction history successfully")
     void shouldReturnTransactionHistory() {
         Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_002, 500D, AccountCurrency.USD);
@@ -117,6 +120,7 @@ public class PaymentServiceImplTest {
 
 
     @Test
+    @DisplayName("Daily limit exceeded --> payment validation exception")
     void shouldFailWhenDailyLimitExceeded() {
         Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_002, 500D, AccountCurrency.EUR);
@@ -144,6 +148,7 @@ public class PaymentServiceImplTest {
 
 
     @Test
+    @DisplayName("Same account transfer --> payment validation exception")
     void shouldFailWhenSameAccountTransfer() {
         Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_001, 500D, AccountCurrency.EUR);
@@ -170,6 +175,7 @@ public class PaymentServiceImplTest {
     }
 
     @Test
+    @DisplayName("Negative amount transfer--> payment validation exception")
     void shouldFailWhenNegativeAmount() {
         Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_001, 500D, AccountCurrency.EUR);
@@ -196,6 +202,7 @@ public class PaymentServiceImplTest {
     }
 
     @Test
+    @DisplayName("Insufficient fund transfer --> payment validation exception")
     void shouldFailWhenInsufficientFund() {
         Account fromAccount = getAccount(ACC_001, 50D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_002, 500D, AccountCurrency.EUR);
@@ -217,6 +224,7 @@ public class PaymentServiceImplTest {
     }
 
     @Test
+    @DisplayName("Single transfer limit more than 1000 --> payment validation exception")
     void shouldFailWhenMoreThan1000Transfer() {
         Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_002, 500D, AccountCurrency.EUR);
@@ -238,6 +246,7 @@ public class PaymentServiceImplTest {
     }
 
     @Test
+    @DisplayName("Cross currency limit exceeded --> payment validation exception")
     void shouldFailWhenCrossCurrencyLimit() {
         Account fromAccount = getAccount(ACC_001, 1000D, AccountCurrency.EUR);
         Account toAccount = getAccount(ACC_002, 500D, AccountCurrency.USD);

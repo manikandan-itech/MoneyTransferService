@@ -3,6 +3,7 @@ package com.moneytransferservice.clientrest;
 import com.moneytransferservice.exception.ExchangeRateException;
 import com.moneytransferservice.model.AccountCurrency;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -29,6 +30,7 @@ public class ExchangeRateProviderClientImplTest {
     }
 
     @Test
+    @DisplayName("fetch Exchange rate successfully")
     void shouldFetchExchangeRate() {
         BigDecimal result = exchangeRateProviderClient.fetchExchangeRate(AccountCurrency.EUR, AccountCurrency.USD);
 
@@ -36,6 +38,7 @@ public class ExchangeRateProviderClientImplTest {
     }
 
     @Test
+    @DisplayName("Exchange rate api down --> throw error")
     void shouldInvokeFallbackWhenApiIsDown() {
 
         ExchangeRateException exchangeRateException =
@@ -50,7 +53,9 @@ public class ExchangeRateProviderClientImplTest {
 
     }
 
+    
     @Test
+    @DisplayName("Exchange rate service time error")
     void shouldInvokeFallbackWhenTimeoutHappens() {
 
         assertThrows(

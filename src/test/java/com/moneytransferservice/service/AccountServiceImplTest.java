@@ -7,6 +7,7 @@ import com.moneytransferservice.model.AccountRequestDTO;
 import com.moneytransferservice.repository.AccountRepository;
 import com.moneytransferservice.service.impl.AccountServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -36,6 +37,7 @@ public class AccountServiceImplTest {
     }
 
     @Test
+    @DisplayName("Should create account successfully")
     void shouldCreateAccount() {
 
         UUID userId = UUID.randomUUID();
@@ -65,6 +67,7 @@ public class AccountServiceImplTest {
 
 
     @Test
+    @DisplayName("Should return balance successfully")
     void shouldReturnBalance() {
 
         Account account = Account.builder().accountNumber("ACC001").balance(1000D).build();
@@ -79,6 +82,7 @@ public class AccountServiceImplTest {
     }
 
     @Test
+    @DisplayName("fetch account by userId successfully")
     void shouldFetchAccountsByUserId() {
 
         UUID userId = UUID.randomUUID();
