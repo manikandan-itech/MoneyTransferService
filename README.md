@@ -27,12 +27,15 @@ mvnw.cmd clean package -DskipTests
 ```
 
 The application starts on <http://localhost:8080>.
+Swagger UI : http://localhost:8080/swagger-ui/index.html
+
 
 ## Run the tests
 
 ```bash
 ./mvnw clean test
 ```
+
 
 OutofScope:
 
